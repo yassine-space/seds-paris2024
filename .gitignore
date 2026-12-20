@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+wandb/
+logs/*.csv
+__pycache__/
+*.pyc
+.env
+wandb/
+logs/
+.ipynb_checkpoints/
+ta-gasmia-institution-
+catboost_info

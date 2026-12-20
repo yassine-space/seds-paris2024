@@ -1,0 +1,88 @@
+{
+  "scout": {
+    "best_model": "RandomForest",
+    "base_rate": 0.18482857914154593,
+    "n_athletes": 11113,
+    "models": {
+      "LogisticRegression": {
+        "roc_auc": 0.717374298295293,
+        "pr_auc": 0.35946663614033925,
+        "top500_precision": 0.482,
+        "top500_recall": 0.11733203505355404,
+        "small_delegation_pr_auc": 0.23664921124492797
+      },
+      "RandomForest": {
+        "roc_auc": 0.8531862905008849,
+        "pr_auc": 0.6612177263848388,
+        "top500_precision": 0.902,
+        "top500_recall": 0.2195715676728335,
+        "small_delegation_pr_auc": 0.33815526589801514
+      },
+      "HistGradientBoosting": {
+        "roc_auc": 0.8389513868459206,
+        "pr_auc": 0.6421684159934332,
+        "top500_precision": 0.884,
+        "top500_recall": 0.21518987341772153,
+        "small_delegation_pr_auc": 0.3383044884919469
+      }
+    },
+    "feature_importance": {
+      "Delegation size (log)": 0.4649017391314582,
+      "Country squad size in sport (log)": 0.4347364529013653,
+      "Athletes in the sport": 0.20188990700280113,
+      "Events entered": 0.1028537348132105,
+      "Medal events in sport": 0.09772764723976377,
+      "Female": 0.09310756866731357,
+      "Age": 0.09296140205242456,
+      "Distance from sport's typical age": 0.08321428757745294,
+      "Height vs sport median": 0.03865285016049671,
+      "Height reported": 0.021995283682869803,
+      "Team sport": 0.018447089029795038
+    }
+  },
+  "forecaster": {
+    "best_model": "Ridge",
+    "n_snapshots": 3087,
+    "baseline_mae_predict_zero": 2.8587625526401035,
+    "models": {
+      "Ridge": {
+        "cv_r2_log": 0.7655625845563199,
+        "cv_mae_remaining": 1.415634433232399,
+        "mae_early_days_0_4": 2.1647117256385355
+      },
+      "RandomForest": {
+        "cv_r2_log": 0.7563506468771877,
+        "cv_mae_remaining": 1.7016254254011096,
+        "mae_early_days_0_4": 2.4540818089618925
+      },
+      "ExtraTrees": {
+        "cv_r2_log": 0.7612788688782695,
+        "cv_mae_remaining": 1.5862041157358489,
+        "mae_early_days_0_4": 2.302827356989602
+      },
+      "HistGradientBoosting": {
+        "cv_r2_log": 0.7479003410139824,
+        "cv_mae_remaining": 1.6415097678180994,
+        "mae_early_days_0_4": 2.3809863846689607
+      }
+    },
+    "residual_std_log": 0.46748370281288193,
+    "feature_importance": {
+      "Upcoming medal events in entered sports": 0.7827561449870948,
+      "Share of programme still to come": 0.3678236711976025,
+      "Delegation size (log)": 0.2808787702367957,
+      "Upcoming medal events per day": 0.1846059693094834,
+      "Medals per day so far": 0.12195355706012032,
+      "Bronze so far": 0.020745751300406613,
+      "Days left": 0.015025587292332577,
+      "Day of Games": 0.015025587292299969,
+      "Silver so far": 0.009233753922111499,
+      "Gold share of medals so far": 0.00768059652394758,
+      "Sports entered": 0.0024884050472834375,
+      "Average age": 0.0005433278464867519,
+      "Medals so far": 0.0003225746694882403,
+      "Gold so far": 1.7072492648662064e-05,
+      "% women": 4.859422323177931e-06
+    }
+  }
+}
