@@ -2,7 +2,7 @@
 
 **Team:** Chebourou Mohammed Yassine, Gasmia Taher Abdeljabar — Group 3
 
-- **GitHub:** https://github.com/yassine-space/SEDS_Paris2024_Project
+- **GitHub:** https://github.com/yassine-space/seds_paris2024
 - **Weights & Biases:** https://forge.coreweave.com/wandb/ta-gasmia-institution-/seds-paris2024
 - **Live Gradio app:** https://seds-paris2024.onrender.com/
 
