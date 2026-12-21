@@ -25,7 +25,7 @@ import gradio as gr
 import joblib
 import pandas as pd
 import plotly.express as px
-
+import os
 # ---------------------------------------------------------------- load assets
 m1 = joblib.load("models/model1_athlete_medal.pkl")
 m2 = joblib.load("models/model2_gold_country.pkl")
@@ -401,4 +401,5 @@ with gr.Blocks(title="SEDS Paris 2024") as demo:
             predict_gold, [sport_in, event_in], out2)
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(server_name="0.0.0.0",
+                server_port=int(os.environ.get("PORT", 7860)))
