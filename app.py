@@ -17,12 +17,25 @@ Needs: models/model1_athlete_medal.pkl, models/model2_gold_country.pkl,
 
 import ast
 import csv
+import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 import gradio as gr
 import joblib
+
+try:
+    import spaces
+    gpu = spaces.GPU
+except ImportError:
+    def gpu(fn=None, **kwargs):
+        return fn if fn else (lambda f: f)
+
+
+@gpu(duration=10)
+def gpu_check():
+    return "ok"
 import pandas as pd
 import plotly.express as px
 import os
@@ -93,9 +106,13 @@ def filter_athletes(countries, sports_sel):
 # ------------------------------------------------------------------ Tab 1
 def tab1_overview(countries, sports_sel, medal_types):
     data = filter_medals(countries, sports_sel, medal_types)
-    kpis = (f"Athletes: {len(athletes):,} | Countries: {athletes['country_code'].nunique()} | "
-            f"Sports: {medals['discipline'].nunique()} | Medals shown: {len(data):,} | "
-            f"Events: {len(events_df):,}")
+    ath = filter_athletes(countries, sports_sel)
+    ev = events_df
+    if sports_sel and "discipline" in ev.columns:
+        ev = ev[ev["discipline"].isin(sports_sel)]
+    kpis = (f"Athletes: {len(ath):,} | Countries: {ath['country_code'].nunique()} | "
+            f"Sports: {ath['sport'].nunique()} | Medals shown: {len(data):,} | "
+            f"Events: {len(ev):,}")
     donut_data = data["medal_type"].value_counts().reset_index()
     donut_data.columns = ["medal_type", "count"]
     donut = px.pie(donut_data, names="medal_type", values="count", hole=0.45,
