@@ -1,6 +1,6 @@
 # Paris 2024 Olympics — SEDS Mini-Project
 
-Team: [chebourou mohammed yassine ,gasmia taher abdeljabar ]
+Team: [chebourou mohammed yassine ,gasmia taher abdeljabar group 3]
 GitHub: [https://github.com/yassine-space/SEDS_Paris2024_Project] · W&B: [link] · Live app: [Hugging Face link]
 
 ## Idea
